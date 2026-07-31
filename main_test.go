@@ -89,7 +89,7 @@ func TestMaxChunks(t *testing.T) {
 
 	t.Run("Большой слайс с неделимой на 8 длиной", func(t *testing.T) {
 		data := make([]int, 1005)
-		data = 99999
+		data[500] = 99999 // ИСПРАВЛЕНО: меняем элемент по индексу, а не весь слайс целиком
 		actual := maxChunks(data)
 		if actual != 99999 {
 			t.Errorf("Ожидалось 99999, получили %d", actual)

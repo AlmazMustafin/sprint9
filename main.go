@@ -34,7 +34,8 @@ func maximum(data []int) int {
 		return 0
 	}
 
-	maxVal := data
+	// Исправлено: берем первый элемент слайса, а не весь слайс
+	maxVal := data[0]
 	for _, val := range data {
 		if val > maxVal {
 			maxVal = val
